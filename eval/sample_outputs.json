@@ -1,0 +1,269 @@
+{
+  "case": {
+    "resume": "c08",
+    "jd": "jd-backend",
+    "resume_text": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳\n电话：139000008\n求职意向：后端开发工程师\n毕业院校：西安电子科技大学  专业：软件工程  毕业时间：2020.06\n技能：\n- Java\n- Spring Boot\n- MySQL\n- Redis\n- 微服务\n- Kafka\n- Docker\n"
+  },
+  "baseline": {
+    "output": {
+      "fields": {
+        "name": "黄磊",
+        "degree": "本科",
+        "major": "软件工程",
+        "school": "西安电子科技大学",
+        "grad_date": "2020-06",
+        "years": 5,
+        "skills": [
+          "Java",
+          "Spring Boot",
+          "MySQL",
+          "Redis",
+          "微服务",
+          "Kafka",
+          "Docker"
+        ],
+        "city": "深圳"
+      },
+      "score": 87.5,
+      "rationale": "按岗位说明中的技能关键词覆盖率、工作年限、学历三项加权计算，未区分硬性要求与加分项，无引用。",
+      "citations": []
+    },
+    "meta": {
+      "first_pass_valid": false,
+      "retries": 1,
+      "final_valid": true,
+      "errors": [],
+      "retrieved_chars": 0,
+      "first_pass_fields": {
+        "name": "黄磊",
+        "degree": "本科",
+        "school": "西安电子科技大学",
+        "major": "软件工程",
+        "grad_date": "2020-06",
+        "years": 5,
+        "skills": [],
+        "city": "深圳"
+      }
+    }
+  },
+  "multi": {
+    "output": {
+      "fields": {
+        "name": "黄磊",
+        "degree": "本科",
+        "major": "软件工程",
+        "school": "西安电子科技大学",
+        "grad_date": "2020-06",
+        "years": 5,
+        "skills": [
+          "Java",
+          "Spring Boot",
+          "MySQL",
+          "Redis",
+          "微服务",
+          "Kafka",
+          "Docker"
+        ],
+        "city": "深圳"
+      },
+      "score": 100.0,
+      "match_items": [
+        {
+          "criterion": "硬性技能",
+          "weight": 0.55,
+          "score": 100.0,
+          "rationale": "硬性技能要求 4 项，命中 4 项，缺 无。",
+          "citations": [
+            {
+              "source": "resume",
+              "quote": "- Java\n- Spring Boot\n- MySQL\n- Redis\n- 微服务\n- Kafka\n- Docker"
+            },
+            {
+              "source": "kb",
+              "id": "kb-jd-backend-must"
+            }
+          ]
+        },
+        {
+          "criterion": "加分技能",
+          "weight": 0.2,
+          "score": 100.0,
+          "rationale": "加分技能 3 项，命中 3 项（微服务、Kafka、Docker）。",
+          "citations": [
+            {
+              "source": "resume",
+              "quote": "- Java\n- Spring Boot\n- MySQL\n- Redis\n- 微服务\n- Kafka\n- Docker"
+            },
+            {
+              "source": "kb",
+              "id": "kb-jd-backend-nice"
+            }
+          ]
+        },
+        {
+          "criterion": "工作经验",
+          "weight": 0.15,
+          "score": 100.0,
+          "rationale": "工作年限 5 年，岗位最低要求 2 年，按知识库经验曲线计分。",
+          "citations": [
+            {
+              "source": "resume",
+              "quote": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳"
+            },
+            {
+              "source": "kb",
+              "id": "kb-jd-backend-exp"
+            }
+          ]
+        },
+        {
+          "criterion": "学历门槛",
+          "weight": 0.1,
+          "score": 100.0,
+          "rationale": "学历 本科，岗位要求 本科 及以上，达到门槛。",
+          "citations": [
+            {
+              "source": "resume",
+              "quote": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳"
+            },
+            {
+              "source": "kb",
+              "id": "kb-jd-backend-edu"
+            }
+          ]
+        }
+      ],
+      "interview_questions": [
+        {
+          "question": "你目前工作年限为 5 年，请介绍一个你独立负责的完整项目以及承担的核心职责。（依据：经验评分标准 kb-jd-backend-exp）",
+          "citations": [
+            {
+              "source": "kb",
+              "id": "kb-jd-backend-exp"
+            },
+            {
+              "source": "resume",
+              "quote": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳"
+            }
+          ]
+        },
+        {
+          "question": "你的学历为 本科，请结合课程或项目经历说明与本岗位相关的知识基础。（依据：学历评分标准 kb-jd-backend-edu）",
+          "citations": [
+            {
+              "source": "kb",
+              "id": "kb-jd-backend-edu"
+            },
+            {
+              "source": "resume",
+              "quote": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳"
+            }
+          ]
+        }
+      ],
+      "summary": "综合得分 100.00 分；分项：硬性技能 100 分（权重 0.55）；加分技能 100 分（权重 0.20）；工作经验 100 分（权重 0.15）；学历门槛 100 分（权重 0.10）。候选人 黄磊，期望城市 深圳。",
+      "citations": [
+        {
+          "source": "resume",
+          "quote": "- Java\n- Spring Boot\n- MySQL\n- Redis\n- 微服务\n- Kafka\n- Docker"
+        },
+        {
+          "source": "kb",
+          "id": "kb-jd-backend-must"
+        },
+        {
+          "source": "kb",
+          "id": "kb-jd-backend-nice"
+        },
+        {
+          "source": "resume",
+          "quote": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳"
+        },
+        {
+          "source": "kb",
+          "id": "kb-jd-backend-exp"
+        },
+        {
+          "source": "kb",
+          "id": "kb-jd-backend-edu"
+        }
+      ],
+      "_retrieval": {
+        "profile_hits": [
+          {
+            "id": "kb-jd-backend-exp",
+            "score": 25.9865
+          },
+          {
+            "id": "kb-jd-backend-edu",
+            "score": 23.6261
+          },
+          {
+            "id": "kb-lexicon",
+            "score": 21.1113
+          },
+          {
+            "id": "kb-jd-backend-must",
+            "score": 19.1256
+          }
+        ],
+        "kb_used": [
+          "kb-jd-backend-must",
+          "kb-jd-backend-nice",
+          "kb-jd-backend-exp",
+          "kb-jd-backend-edu"
+        ]
+      }
+    },
+    "meta": {
+      "first_pass_valid": true,
+      "retries": 0,
+      "final_valid": true,
+      "errors": [],
+      "citations_valid": 12,
+      "citations_total": 12,
+      "kb_used": [
+        "kb-jd-backend-must",
+        "kb-jd-backend-nice",
+        "kb-jd-backend-exp",
+        "kb-jd-backend-edu"
+      ],
+      "profile_hits": [
+        {
+          "id": "kb-jd-backend-exp",
+          "score": 25.9865
+        },
+        {
+          "id": "kb-jd-backend-edu",
+          "score": 23.6261
+        },
+        {
+          "id": "kb-lexicon",
+          "score": 21.1113
+        },
+        {
+          "id": "kb-jd-backend-must",
+          "score": 19.1256
+        }
+      ],
+      "first_pass_fields": {
+        "name": "黄磊",
+        "degree": "本科",
+        "major": "软件工程",
+        "school": "西安电子科技大学",
+        "grad_date": "2020-06",
+        "years": 5,
+        "skills": [
+          "Java",
+          "Spring Boot",
+          "MySQL",
+          "Redis",
+          "微服务",
+          "Kafka",
+          "Docker"
+        ],
+        "city": "深圳"
+      }
+    }
+  }
+}

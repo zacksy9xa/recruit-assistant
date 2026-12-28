@@ -1,0 +1,273 @@
+{
+  "dataset": {
+    "resumes": 20,
+    "jds": 3,
+    "kb_docs": 14,
+    "pairs": 60,
+    "parse_field_checks": 160
+  },
+  "metrics": {
+    "baseline": {
+      "runs": 60,
+      "parse_accuracy": 1.0,
+      "parse_accuracy_first_pass": 0.9187,
+      "parse_fields": {
+        "correct": 160,
+        "total": 160
+      },
+      "parse_fields_first_pass": {
+        "correct": 147,
+        "total": 160
+      },
+      "first_pass_validation_rate": 0.35,
+      "final_validation_rate": 1.0,
+      "retried_runs": 39,
+      "citation_rate": 0.0,
+      "citations_valid": 0,
+      "citations_total": 0,
+      "ranking_consistency_top5": 0.9333,
+      "avg_elapsed_ms": 0.1692,
+      "median_elapsed_ms": 0.1687,
+      "avg_output_chars": 284.4,
+      "avg_text_load_chars": 417.4,
+      "avg_resume_chars": 133.0,
+      "avg_retrieved_chars": 0.0,
+      "ranking_detail": [
+        {
+          "jd": "jd-backend",
+          "system_top5": [
+            "c08",
+            "c01",
+            "c03",
+            "c14",
+            "c06"
+          ],
+          "human_top5": [
+            "c08",
+            "c01",
+            "c14",
+            "c03",
+            "c06"
+          ],
+          "overlap": 1.0
+        },
+        {
+          "jd": "jd-frontend",
+          "system_top5": [
+            "c09",
+            "c16",
+            "c02",
+            "c05",
+            "c13"
+          ],
+          "human_top5": [
+            "c09",
+            "c16",
+            "c02",
+            "c05",
+            "c13"
+          ],
+          "overlap": 1.0
+        },
+        {
+          "jd": "jd-data",
+          "system_top5": [
+            "c10",
+            "c07",
+            "c04",
+            "c17",
+            "c15"
+          ],
+          "human_top5": [
+            "c07",
+            "c15",
+            "c12",
+            "c10",
+            "c04"
+          ],
+          "overlap": 0.8
+        }
+      ]
+    },
+    "multi": {
+      "runs": 60,
+      "parse_accuracy": 1.0,
+      "parse_accuracy_first_pass": 1.0,
+      "parse_fields": {
+        "correct": 160,
+        "total": 160
+      },
+      "parse_fields_first_pass": {
+        "correct": 160,
+        "total": 160
+      },
+      "first_pass_validation_rate": 1.0,
+      "final_validation_rate": 1.0,
+      "retried_runs": 0,
+      "citation_rate": 1.0,
+      "citations_valid": 720,
+      "citations_total": 720,
+      "ranking_consistency_top5": 1.0,
+      "avg_elapsed_ms": 0.4003,
+      "median_elapsed_ms": 0.3991,
+      "avg_output_chars": 2396.4,
+      "avg_text_load_chars": 2938.7,
+      "avg_resume_chars": 133.0,
+      "avg_retrieved_chars": 409.3,
+      "ranking_detail": [
+        {
+          "jd": "jd-backend",
+          "system_top5": [
+            "c08",
+            "c01",
+            "c14",
+            "c03",
+            "c06"
+          ],
+          "human_top5": [
+            "c08",
+            "c01",
+            "c14",
+            "c03",
+            "c06"
+          ],
+          "overlap": 1.0
+        },
+        {
+          "jd": "jd-frontend",
+          "system_top5": [
+            "c09",
+            "c16",
+            "c02",
+            "c05",
+            "c13"
+          ],
+          "human_top5": [
+            "c09",
+            "c16",
+            "c02",
+            "c05",
+            "c13"
+          ],
+          "overlap": 1.0
+        },
+        {
+          "jd": "jd-data",
+          "system_top5": [
+            "c07",
+            "c10",
+            "c15",
+            "c12",
+            "c04"
+          ],
+          "human_top5": [
+            "c07",
+            "c15",
+            "c12",
+            "c10",
+            "c04"
+          ],
+          "overlap": 1.0
+        }
+      ]
+    }
+  },
+  "field_detail": {
+    "baseline": {
+      "name": {
+        "correct": 20,
+        "total": 20
+      },
+      "degree": {
+        "correct": 20,
+        "total": 20
+      },
+      "major": {
+        "correct": 20,
+        "total": 20
+      },
+      "school": {
+        "correct": 20,
+        "total": 20
+      },
+      "grad_date": {
+        "correct": 20,
+        "total": 20
+      },
+      "years": {
+        "correct": 20,
+        "total": 20
+      },
+      "skills": {
+        "correct": 20,
+        "total": 20
+      },
+      "city": {
+        "correct": 20,
+        "total": 20
+      }
+    },
+    "multi": {
+      "name": {
+        "correct": 20,
+        "total": 20
+      },
+      "degree": {
+        "correct": 20,
+        "total": 20
+      },
+      "major": {
+        "correct": 20,
+        "total": 20
+      },
+      "school": {
+        "correct": 20,
+        "total": 20
+      },
+      "grad_date": {
+        "correct": 20,
+        "total": 20
+      },
+      "years": {
+        "correct": 20,
+        "total": 20
+      },
+      "skills": {
+        "correct": 20,
+        "total": 20
+      },
+      "city": {
+        "correct": 20,
+        "total": 20
+      }
+    }
+  },
+  "field_detail_first_pass": {
+    "baseline": {
+      "correct": 147,
+      "total": 160
+    },
+    "multi": {
+      "correct": 160,
+      "total": 160
+    }
+  },
+  "timing": {
+    "baseline": {
+      "mean_ms": 0.1692,
+      "median_ms": 0.1687,
+      "min_ms": 0.1644,
+      "max_ms": 0.1747,
+      "repeat": 20,
+      "runs_per_repeat": 60
+    },
+    "multi": {
+      "mean_ms": 0.4003,
+      "median_ms": 0.3991,
+      "min_ms": 0.3925,
+      "max_ms": 0.4076,
+      "repeat": 20,
+      "runs_per_repeat": 60
+    }
+  }
+}
