@@ -45,13 +45,13 @@ class JobProfileAgent:
     def run(self, jd, retriever):
         text = jd["text"]
         m = re.search(r"岗位名称[：:]\s*(.+)", text)
-        title = m.group(1).strip() if m else jd["title"]
+        title = jd.get("title") or (m.group(1).strip() if m else "未命名岗位")
         m = re.search(r"([\u4e00-\u9fa5]{2})及以上", text)
-        min_degree = normalize_degree(m.group(1)) if m else None
+        parsed_degree = normalize_degree(m.group(1)) if m else None
         m = re.search(r"(\d+)\s*年以上", text)
-        min_years = int(m.group(1)) if m else 0
+        parsed_years = int(m.group(1)) if m else 0
 
-        must, nice = [], []
+        parsed_must, parsed_nice = [], []
         for line in text.splitlines():
             s = line.strip()
             if not re.match(r"^\d+[.、]", s):
@@ -60,9 +60,21 @@ class JobProfileAgent:
             if not skills:
                 continue
             if "优先" in s or "加分" in s:
-                nice.extend(skills)
+                parsed_nice.extend(skills)
             else:
-                must.extend(skills)
+                parsed_must.extend(skills)
+
+        # 优先使用岗位画像中已确认（可由人工在表单微调）的字段，缺省时回退到规则解析
+        min_degree = jd.get("min_degree") or parsed_degree
+        min_years = jd["min_years"] if isinstance(jd.get("min_years"), int) else parsed_years
+        if isinstance(jd.get("must"), list):
+            must = list(jd["must"])
+        else:
+            must = parsed_must
+        if isinstance(jd.get("nice"), list):
+            nice = list(jd["nice"])
+        else:
+            nice = parsed_nice
         # 知识库检索：整体检索岗位相关评分标准片段
         hits = retriever.search(text, top_k=4, filter_fn=lambda d: d["job_id"] in (jd["id"], None))
         return {
@@ -278,7 +290,13 @@ class MatcherAgent:
         weights["nice"] = w
         nice = profile["nice"]
         nmatch = [s for s in nice if s in cand]
-        nice_score = 100.0 * len(nmatch) / len(nice) if nice else 0.0
+        if nice:
+            nice_score = 100.0 * len(nmatch) / len(nice)
+            nice_rationale = f"加分技能 {len(nice)} 项，命中 {len(nmatch)} 项（{'、'.join(nmatch) if nmatch else '无'}）。"
+        else:
+            # 岗位未设置加分技能时该项不扣分
+            nice_score = 100.0
+            nice_rationale = "本岗位未设置加分技能，本项按 100 分计。"
         cits = [{"source": "resume", "quote": snip["skills"]}]
         if doc:
             cits.append({"source": "kb", "id": doc["id"]})
@@ -286,7 +304,7 @@ class MatcherAgent:
             "criterion": name,
             "weight": w,
             "score": round(nice_score, 2),
-            "rationale": f"加分技能 {len(nice)} 项，命中 {len(nmatch)} 项（{'、'.join(nmatch) if nmatch else '无'}）。",
+            "rationale": nice_rationale,
             "citations": cits,
         })
 
