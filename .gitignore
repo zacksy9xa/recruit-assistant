@@ -9,3 +9,6 @@ data/app.db-wal
 data/app.db-shm
 logs/server.log
 logs/server.pid
+.build-venv/
+build/
+dist/

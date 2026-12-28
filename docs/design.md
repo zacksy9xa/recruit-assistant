@@ -78,3 +78,26 @@
 
 界面测试：`tests/ui-smoke.mjs`（12 个视图 / 弹窗检查，输出截图到 `report-assets/ui/`）与
 `tests/ui-flow.mjs`（通过真实界面完成新建岗位 → 匹配 → 改分 → 复核意见 → 检索 → 日志 → 增删简历/岗位）。
+
+## 8. 桌面应用打包（v1.2）
+
+为了让非开发环境的用户（答辩老师、同学）双击即用，交互系统在 v1.1 的 Web 版基础上增加了桌面打包层，
+**不改动业务逻辑**，只在外围增加启动器与资源/数据路径适配：
+
+- **路径适配（`server.py`）**：PyInstaller 冻结运行时（`sys.frozen`）下，前端 `web/` 与种子数据 `data/*.json`
+  位于只读资源目录 `sys._MEIPASS`；可写数据库与日志放到 `~/Library/Application Support/PinCe/`。
+  源码运行时保持原行为（项目内 `data/`）。两种模式共用同一套 `Handler`、`init_database()` 与 `run_evaluation()`。
+- **启动器（`desktop.py`）**：在 `127.0.0.1:8765` 起（被占则顺延 20 个端口）探测可用的聘策服务——若已有实例直接复用（单实例），
+  否则初始化数据库并启动 `ThreadingHTTPServer` 后台线程；用 `pywebview` 创建 WKWebView 原生窗口打开界面，
+  启动后主动激活应用并前置窗口；原生窗口不可用时自动回退系统浏览器。关闭窗口即停止服务并退出进程。
+  启动过程、窗口状态与异常写入数据目录 `pince-desktop.log`，失败时用系统弹窗提示。
+- **打包配置（`packaging/pince.spec`）**：PyInstaller 6 窗口模式，入口 `desktop.py`；打入 `web/`、3 个种子 JSON、
+  `pywebview` 及 `pyobjc`（Cocoa / WebKit / Quartz）；`CFBundleIdentifier=cn.zacksy9xa.pince`，版本 1.1.0，
+  `NSAppTransportSecurity` 允许本机回环 HTTP，`LSMinimumSystemVersion=11.0`；ad-hoc 签名，不上架、不需开发者账号。
+- **图标（`packaging/icon.html` + `render_icon.mjs`）**：SVG 设计“蓝底 + 评分环 + 聘字”，用无头 Chrome 渲染 1024 透明 PNG，
+  `sips` 缩放 + `iconutil` 生成 `AppIcon.icns`。
+- **构建与分发（`packaging/build_macos.sh`）**：虚拟环境 `.build-venv` 安装 `pyinstaller`、`pywebview` → 生成图标 →
+  打包 `dist/聘策.app`（约 29 MB）→ `ditto` 生成 zip、`hdiutil` 生成 DMG。已安装到 `/Applications/聘策.app`。
+- **验证**：打包应用启动后日志显示 `frozen=True`、原生窗口、`NSApp active=True`、窗口 1223×875；
+  对内置服务跑通完整接口流程（新建岗位 → 解析画像 → 匹配 20 人 240/240 引用 → 改分 66.88→58.88 且空理由 400 →
+  检索新岗位标准 → 导出 Markdown → 删除岗位），并截图 `report-assets/ui/20-desktop-app.png`。

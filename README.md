@@ -1,10 +1,12 @@
-# 智能招聘辅助系统（可交互 Web 版 + 对比实验原型）
+# 智能招聘辅助系统「聘策」（可交互 Web 版 + macOS 桌面应用 + 对比实验原型）
 
 课程“专业综合实训-2”项目四（自由项目）的完整交付物：一个可直接交互使用的 **智能招聘辅助系统**，
 以及支撑报告对比表的 **本地离线对比实验原型**。
 
 - **可交互系统**（`server.py` + `web/`）：浏览器中完成“岗位管理 → 简历库 → 智能匹配 → 证据核验 → 人工复核改分 → 报告导出”，
   所有结果落 SQLite 数据库，每次智能体 / 工具调用与人工操作都有日志。
+- **桌面应用**（`desktop.py` + `packaging/`）：同一套系统打包成 macOS 独立应用 **聘策.app**（原生窗口，无需终端、无需浏览器、无需另装 Python），
+  双击即用，`dist/` 下附带可直接分发的 `.dmg` / `.zip`（见下文“桌面软件”小节）。
 - **对比实验**（`pipeline/` + `eval/`）：同一批数据上对比“集成前（单智能体，无检索）”与“集成后（多智能体 + 岗位知识库 RAG）”，
   输出可复现的实测指标，对应报告项目四的对比表与结论。
 
@@ -38,6 +40,32 @@ python3 server.py 9000         # 或指定端口
 | 知识库 | 浏览全部岗位评分标准与通用知识；输入问题实时调用 BM25 检索，展示命中条目与相关度条；点击示例词快速检索 |
 | 运行日志 | 查看 5 类子智能体、4 个工具（parse_resume / search_knowledge / save_result / write_log）、主控校验与人工复核的日志，可按智能体 / 工具 / 人工 / 系统筛选 |
 
+### 桌面软件（macOS）
+
+把系统装成一个真正的桌面软件，适合答辩现场或交付给他人：
+
+| 方式 | 说明 |
+|---|---|
+| 已安装应用 | `/Applications/聘策.app`（由本仓库 `dist/聘策.app` 复制安装）；也可以在“启动台 / 聚焦搜索”里输入“聘策”，或双击 `.app` |
+| 分发包 | `dist/聘策-1.2.0-macOS-arm64.dmg`（打开后把“聘策”拖进“应用程序”即可）、`dist/聘策-1.2.0-macOS-arm64.zip` |
+| 源码运行桌面窗口 | `pip install pywebview` 后执行 `python3 desktop.py`（无 pywebview 时自动回退系统浏览器） |
+
+桌面版特性：
+
+- **原生窗口**：应用内嵌 WKWebView 直接显示界面，不弹浏览器标签页；关闭窗口即退出应用，Dock 图标为“聘+”评分环图标。
+- **内置服务**：启动时在 `127.0.0.1:8765` 起内置 HTTP 服务（端口被占则顺延）；若已有聘策实例在跑则直接复用（单实例）。
+- **数据位置**：打包后的数据库在 `~/Library/Application Support/PinCe/app.db`，与源码运行时项目内的 `data/app.db` 相互独立；
+  删除该目录即可恢复出厂示例数据（3 个岗位、20 份简历、60 条评测、14 条知识库条目）。启动日志在同目录 `pince-desktop.log`。
+- **离线可用**：不联网、不依赖额外运行时（Python 解释器、pywebview、前端资源均已打进应用包，约 29 MB）。
+- **签名说明**：应用为本机 ad-hoc 签名（未做 Apple 开发者公证），在本机构建/安装可直接打开；若把分发包拷到其他 Mac 被 Gatekeeper 拦截，
+  右键应用 → “打开”即可，或执行 `xattr -dr com.apple.quarantine /Applications/聘策.app`。
+
+重新构建（修改代码后）：
+
+```bash
+bash packaging/build_macos.sh   # 建 .build-venv → 装 pyinstaller/pywebview → 生成图标 → 打包 → 产出 dist/ 下 app、zip、dmg
+```
+
 ### 界面冒烟与交互流程测试（可选）
 
 仓库带有两份 Playwright 脚本，需要本机有 Chrome 与 `playwright-core`（本工作区复用 `../ai-game-generator/prototype/node_modules` 中的安装；其他环境先 `npm i -D playwright-core`）：
@@ -54,7 +82,14 @@ node tests/ui-flow.mjs                          # 界面完成 新建岗位→�
 
 ```
 recruit-assistant/
-├── server.py               # 可交互系统服务端（REST API + SQLite + 静态资源，标准库实现）
+├── server.py               # 可交互系统服务端（REST API + SQLite + 静态资源，标准库实现；兼容源码运行与打包运行）
+├── desktop.py              # 桌面应用启动器（端口探测/单实例、pywebview 原生窗口、浏览器回退、启动日志）
+├── packaging/
+│   ├── pince.spec          # PyInstaller 打包配置（窗口应用、图标、Info.plist、版本 1.2.0）
+│   ├── icon.html           # 应用图标源文件（SVG）→ render_icon.mjs 渲染 PNG 并生成 AppIcon.icns
+│   ├── AppIcon.icns / icon-1024.png
+│   └── build_macos.sh      # 一键构建：.app + zip + dmg
+├── dist/                   # 构建产物（已 gitignore）：聘策.app、dmg、zip
 ├── web/
 │   ├── index.html          # 单页应用入口
 │   ├── app.js              # 前端交互（hash 路由、视图渲染、弹窗、改分、检索等）
@@ -67,14 +102,14 @@ recruit-assistant/
 ├── data/
 │   ├── build_dataset.py    # 构造 20 份简历、3 个 JD、14 个知识库片段（可重复生成）
 │   ├── resumes.json / jds.json / kb.json
-│   └── app.db              # 运行时数据库（首次启动自动生成，已 gitignore）
+│   └── app.db              # 源码运行时的数据库（首次启动自动生成，已 gitignore）
 ├── eval/
 │   ├── evaluate.py         # 对比评测脚本，输出 results.json / results.md
 │   ├── results.json / results.md / sample_outputs.json
 ├── tests/
 │   ├── ui-smoke.mjs        # 界面冒烟测试 + 截图
 │   └── ui-flow.mjs         # 完整交互流程测试
-├── report-assets/ui/       # 界面截图（01 工作台 ~ 12 移动端）
+├── report-assets/ui/       # 界面截图（01 工作台 ~ 18 流程、20 桌面应用窗口）
 ├── logs/eval-run.log       # 评测脚本运行输出
 ├── docs/design.md          # 需求与架构设计说明（含交互系统实现章节）
 └── .env.example            # 后续接入在线大模型时的环境变量示例
@@ -123,4 +158,4 @@ python3 eval/evaluate.py --repeat 20 # 对比评测，写出 eval/results.json /
 ## 复现与许可
 
 数据集由 `data/build_dataset.py` 确定性生成，评测结果可由 `eval/evaluate.py` 一键复现；
-交互系统的全部数据存于本地 `data/app.db`，不联网、不上传。本项目为课程作业原创代码，可自由用于学习与答辩。
+交互系统的全部数据存于本地（源码运行为 `data/app.db`，桌面应用为 `~/Library/Application Support/PinCe/app.db`），不联网、不上传。本项目为课程作业原创代码，可自由用于学习与答辩。

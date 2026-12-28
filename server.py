@@ -31,9 +31,23 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from time import perf_counter
 from urllib.parse import parse_qs, unquote, urlparse
 
+FROZEN = bool(getattr(sys, "frozen", False))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
+
+# 打包为桌面应用（PyInstaller）后：前端与种子数据在只读资源目录，
+# 可写数据库放到当前用户的 Application Support 下；源码运行时仍用项目内 data/。
+RESOURCE_DIR = getattr(sys, "_MEIPASS", BASE_DIR) if FROZEN else BASE_DIR
+if FROZEN and not os.environ.get("RECRUIT_DATA_DIR"):
+    DATA_DIR = os.path.join(os.path.expanduser("~"), "Library", "Application Support", "PinCe")
+else:
+    DATA_DIR = os.environ.get("RECRUIT_DATA_DIR") or os.path.join(BASE_DIR, "data")
+SEED_DIR = os.path.join(RESOURCE_DIR, "data")
+WEB_DIR = os.path.join(RESOURCE_DIR, "web")
+DB_PATH = os.path.join(DATA_DIR, "app.db")
+HOST = os.environ.get("RECRUIT_HOST", "127.0.0.1")
+PORT = int(os.environ.get("RECRUIT_PORT", "8765"))
 
 from pipeline.common import (  # noqa: E402
     BM25,
@@ -45,12 +59,6 @@ from pipeline.common import (  # noqa: E402
 )
 from pipeline.job_profile import build_rubric_docs, extract_job_profile  # noqa: E402
 from pipeline.multi_agent import MultiAgentPipeline, ResumeParserAgent  # noqa: E402
-
-DATA_DIR = os.path.join(BASE_DIR, "data")
-WEB_DIR = os.path.join(BASE_DIR, "web")
-DB_PATH = os.path.join(DATA_DIR, "app.db")
-HOST = os.environ.get("RECRUIT_HOST", "127.0.0.1")
-PORT = int(os.environ.get("RECRUIT_PORT", "8765"))
 
 DEGREE_OPTIONS = ["专科", "本科", "硕士", "博士"]
 DB_LOCK = threading.RLock()
@@ -186,9 +194,9 @@ def missing_field_labels(fields):
 
 def seed_database(conn):
     ts = now_str()
-    jds = json.load(open(os.path.join(DATA_DIR, "jds.json"), encoding="utf-8"))
-    resumes = json.load(open(os.path.join(DATA_DIR, "resumes.json"), encoding="utf-8"))
-    kb = json.load(open(os.path.join(DATA_DIR, "kb.json"), encoding="utf-8"))
+    jds = json.load(open(os.path.join(SEED_DIR, "jds.json"), encoding="utf-8"))
+    resumes = json.load(open(os.path.join(SEED_DIR, "resumes.json"), encoding="utf-8"))
+    kb = json.load(open(os.path.join(SEED_DIR, "kb.json"), encoding="utf-8"))
 
     for j in jds:
         conn.execute(
