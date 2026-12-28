@@ -1,0 +1,440 @@
+[
+  {
+    "id": "c01",
+    "text": "姓名：张伟\n性别：男\n电话：138000001\n邮箱：c01@example.com\n学历：本科\n毕业院校：电子科技大学\n专业：软件工程\n毕业时间：2021年6月\n工作经验：3年\n期望城市：成都\n技能：Java、Spring Boot、MySQL、Redis、Docker\n",
+    "truth": {
+      "name": "张伟",
+      "degree": "本科",
+      "major": "软件工程",
+      "school": "电子科技大学",
+      "grad_date": "2021-06",
+      "years": 3,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Docker"
+      ],
+      "city": "成都"
+    },
+    "_template": "T1",
+    "_track": "backend"
+  },
+  {
+    "id": "c02",
+    "text": "李娜 | 统招本科 | 3年工作经验 | 期望城市：深圳\n电话：139000002\n求职意向：前端开发工程师\n毕业院校：深圳大学  专业：计算机科学与技术  毕业时间：2022.06\n技能：\n- JavaScript\n- React\n- HTML\n- CSS\n- TypeScript\n",
+    "truth": {
+      "name": "李娜",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "school": "深圳大学",
+      "grad_date": "2022-06",
+      "years": 3,
+      "skills": [
+        "JavaScript",
+        "React",
+        "HTML",
+        "CSS",
+        "TypeScript"
+      ],
+      "city": "深圳"
+    },
+    "_template": "T2",
+    "_track": "frontend"
+  },
+  {
+    "id": "c03",
+    "text": "王强\n求职意向：后端开发工程师\n电话：137000003\n教育背景：2016.09-2020.06  四川大学  软件工程  本科\n工作经历：2020.07-至今  某互联网公司  后端开发工程师（4年工作经验）\n技能特长：Java / Spring Boot / MySQL / Kafka\n期望工作城市：成都\n",
+    "truth": {
+      "name": "王强",
+      "degree": "本科",
+      "major": "软件工程",
+      "school": "四川大学",
+      "grad_date": "2020-06",
+      "years": 4,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Kafka"
+      ],
+      "city": "成都"
+    },
+    "_template": "T3",
+    "_track": "backend"
+  },
+  {
+    "id": "c04",
+    "text": "姓名：刘洋\n学历：硕士研究生（统招）\n毕业院校：华中科技大学\n专业：计算机技术\n毕业时间：2023年6月\n工作经验：2年\n期望城市：上海\n技能：Python、SQL、Pandas、数据分析、Tableau\n",
+    "truth": {
+      "name": "刘洋",
+      "degree": "硕士",
+      "major": "计算机技术",
+      "school": "华中科技大学",
+      "grad_date": "2023-06",
+      "years": 2,
+      "skills": [
+        "Python",
+        "SQL",
+        "Pandas",
+        "数据分析",
+        "Tableau"
+      ],
+      "city": "上海"
+    },
+    "_template": "T4",
+    "_track": "data"
+  },
+  {
+    "id": "c05",
+    "text": "姓名：陈静\n性别：男\n电话：138000005\n邮箱：c05@example.com\n学历：本科\n毕业院校：武汉理工大学\n专业：软件工程\n毕业时间：2023年6月\n工作经验：2年\n期望城市：深圳\n技能：JavaScript、React、HTML、CSS、Webpack\n",
+    "truth": {
+      "name": "陈静",
+      "degree": "本科",
+      "major": "软件工程",
+      "school": "武汉理工大学",
+      "grad_date": "2023-06",
+      "years": 2,
+      "skills": [
+        "JavaScript",
+        "React",
+        "HTML",
+        "CSS",
+        "Webpack"
+      ],
+      "city": "深圳"
+    },
+    "_template": "T1",
+    "_track": "frontend"
+  },
+  {
+    "id": "c06",
+    "text": "姓名：杨帆\n学历：硕士研究生（统招）\n毕业院校：西南交通大学\n专业：计算机技术\n毕业时间：2024年6月\n工作经验：1年\n期望城市：成都\n技能：Java、Spring Boot、MySQL、Redis\n",
+    "truth": {
+      "name": "杨帆",
+      "degree": "硕士",
+      "major": "计算机技术",
+      "school": "西南交通大学",
+      "grad_date": "2024-06",
+      "years": 1,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis"
+      ],
+      "city": "成都"
+    },
+    "_template": "T4",
+    "_track": "backend"
+  },
+  {
+    "id": "c07",
+    "text": "赵敏 | 统招本科 | 3年工作经验 | 期望城市：杭州\n电话：139000007\n求职意向：数据分析师\n毕业院校：浙江工业大学  专业：统计学  毕业时间：2022.06\n技能：\n- SQL\n- Python\n- 数据分析\n- Excel\n- Tableau\n",
+    "truth": {
+      "name": "赵敏",
+      "degree": "本科",
+      "major": "统计学",
+      "school": "浙江工业大学",
+      "grad_date": "2022-06",
+      "years": 3,
+      "skills": [
+        "SQL",
+        "Python",
+        "数据分析",
+        "Excel",
+        "Tableau"
+      ],
+      "city": "杭州"
+    },
+    "_template": "T2",
+    "_track": "data"
+  },
+  {
+    "id": "c08",
+    "text": "黄磊 | 统招本科 | 5年工作经验 | 期望城市：深圳\n电话：139000008\n求职意向：后端开发工程师\n毕业院校：西安电子科技大学  专业：软件工程  毕业时间：2020.06\n技能：\n- Java\n- Spring Boot\n- MySQL\n- Redis\n- 微服务\n- Kafka\n- Docker\n",
+    "truth": {
+      "name": "黄磊",
+      "degree": "本科",
+      "major": "软件工程",
+      "school": "西安电子科技大学",
+      "grad_date": "2020-06",
+      "years": 5,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "微服务",
+        "Kafka",
+        "Docker"
+      ],
+      "city": "深圳"
+    },
+    "_template": "T2",
+    "_track": "backend"
+  },
+  {
+    "id": "c09",
+    "text": "周婷\n求职意向：前端开发工程师\n电话：137000009\n教育背景：2017.09-2021.06  杭州电子科技大学  计算机科学与技术  本科\n工作经历：2021.07-至今  某互联网公司  前端开发工程师（4年工作经验）\n技能特长：JavaScript / TypeScript / React / Vue / HTML / CSS / Webpack\n期望工作城市：杭州\n",
+    "truth": {
+      "name": "周婷",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "school": "杭州电子科技大学",
+      "grad_date": "2021-06",
+      "years": 4,
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Vue",
+        "HTML",
+        "CSS",
+        "Webpack"
+      ],
+      "city": "杭州"
+    },
+    "_template": "T3",
+    "_track": "frontend"
+  },
+  {
+    "id": "c10",
+    "text": "姓名：吴昊\n性别：男\n电话：138000010\n邮箱：c10@example.com\n学历：硕士\n毕业院校：南京邮电大学\n专业：数据科学与大数据技术\n毕业时间：2021年6月\n工作经验：4年\n期望城市：杭州\n技能：SQL、Python、Pandas、数据分析、机器学习、Spark\n",
+    "truth": {
+      "name": "吴昊",
+      "degree": "硕士",
+      "major": "数据科学与大数据技术",
+      "school": "南京邮电大学",
+      "grad_date": "2021-06",
+      "years": 4,
+      "skills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "数据分析",
+        "机器学习",
+        "Spark"
+      ],
+      "city": "杭州"
+    },
+    "_template": "T1",
+    "_track": "data"
+  },
+  {
+    "id": "c11",
+    "text": "姓名：徐欣\n性别：男\n电话：138000011\n邮箱：c11@example.com\n学历：专科\n毕业院校：成都职业技术学院\n专业：计算机应用技术\n毕业时间：2019年6月\n工作经验：6年\n期望城市：成都\n技能：Java、MySQL、Redis、Linux\n",
+    "truth": {
+      "name": "徐欣",
+      "degree": "专科",
+      "major": "计算机应用技术",
+      "school": "成都职业技术学院",
+      "grad_date": "2019-06",
+      "years": 6,
+      "skills": [
+        "Java",
+        "MySQL",
+        "Redis",
+        "Linux"
+      ],
+      "city": "成都"
+    },
+    "_template": "T1",
+    "_track": "backend"
+  },
+  {
+    "id": "c12",
+    "text": "姓名：孙浩\n学历：本科\n毕业院校：云南大学\n专业：信息管理与信息系统\n毕业时间：2023年6月\n工作经验：2年\n期望城市：上海\n技能：SQL、Python、Excel、数据分析\n",
+    "truth": {
+      "name": "孙浩",
+      "degree": "本科",
+      "major": "信息管理与信息系统",
+      "school": "云南大学",
+      "grad_date": "2023-06",
+      "years": 2,
+      "skills": [
+        "SQL",
+        "Python",
+        "Excel",
+        "数据分析"
+      ],
+      "city": "上海"
+    },
+    "_template": "T4",
+    "_track": "data"
+  },
+  {
+    "id": "c13",
+    "text": "姓名：马丽\n学历：硕士研究生（统招）\n毕业院校：北京科技大学\n专业：计算机技术\n毕业时间：2023年6月\n工作经验：2年\n期望城市：深圳\n技能：JavaScript、React、Vue、CSS、HTML\n",
+    "truth": {
+      "name": "马丽",
+      "degree": "硕士",
+      "major": "计算机技术",
+      "school": "北京科技大学",
+      "grad_date": "2023-06",
+      "years": 2,
+      "skills": [
+        "JavaScript",
+        "React",
+        "Vue",
+        "CSS",
+        "HTML"
+      ],
+      "city": "深圳"
+    },
+    "_template": "T4",
+    "_track": "frontend"
+  },
+  {
+    "id": "c14",
+    "text": "姓名：朱涛\n性别：男\n电话：138000014\n邮箱：c14@example.com\n学历：本科\n毕业院校：郑州大学\n专业：网络工程\n毕业时间：2023年6月\n工作经验：2年\n期望城市：杭州\n技能：Java、Spring Boot、MySQL、Redis、MyBatis\n",
+    "truth": {
+      "name": "朱涛",
+      "degree": "本科",
+      "major": "网络工程",
+      "school": "郑州大学",
+      "grad_date": "2023-06",
+      "years": 2,
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "MyBatis"
+      ],
+      "city": "杭州"
+    },
+    "_template": "T1",
+    "_track": "backend"
+  },
+  {
+    "id": "c15",
+    "text": "胡雪 | 统招本科 | 1年工作经验 | 期望城市：杭州\n电话：139000015\n求职意向：数据分析师\n毕业院校：重庆大学  专业：统计学  毕业时间：2024.06\n技能：\n- SQL\n- Python\n- Excel\n- 数据分析\n- Pandas\n",
+    "truth": {
+      "name": "胡雪",
+      "degree": "本科",
+      "major": "统计学",
+      "school": "重庆大学",
+      "grad_date": "2024-06",
+      "years": 1,
+      "skills": [
+        "SQL",
+        "Python",
+        "Excel",
+        "数据分析",
+        "Pandas"
+      ],
+      "city": "杭州"
+    },
+    "_template": "T2",
+    "_track": "data"
+  },
+  {
+    "id": "c16",
+    "text": "姓名：郭鹏\n性别：男\n电话：138000016\n邮箱：c16@example.com\n学历：本科\n毕业院校：电子科技大学\n专业：软件工程\n毕业时间：2020年6月\n工作经验：5年\n期望城市：深圳\n技能：JavaScript、TypeScript、React、Node.js、Webpack、CSS、HTML\n",
+    "truth": {
+      "name": "郭鹏",
+      "degree": "本科",
+      "major": "软件工程",
+      "school": "电子科技大学",
+      "grad_date": "2020-06",
+      "years": 5,
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Webpack",
+        "CSS",
+        "HTML"
+      ],
+      "city": "深圳"
+    },
+    "_template": "T1",
+    "_track": "frontend"
+  },
+  {
+    "id": "c17",
+    "text": "姓名：何琳\n学历：博士研究生（统招）\n毕业院校：四川大学\n专业：统计学\n毕业时间：2023年6月\n工作经验：2年\n期望城市：上海\n技能：Python、SQL、机器学习、数据分析、Spark\n",
+    "truth": {
+      "name": "何琳",
+      "degree": "博士",
+      "major": "统计学",
+      "school": "四川大学",
+      "grad_date": "2023-06",
+      "years": 2,
+      "skills": [
+        "Python",
+        "SQL",
+        "机器学习",
+        "数据分析",
+        "Spark"
+      ],
+      "city": "上海"
+    },
+    "_template": "T4",
+    "_track": "data"
+  },
+  {
+    "id": "c18",
+    "text": "高翔 | 统招本科 | 1年工作经验 | 期望城市：成都\n电话：139000018\n求职意向：后端开发工程师\n毕业院校：重庆邮电大学  专业：计算机科学与技术  毕业时间：2024.06\n技能：\n- Java\n- MySQL\n- Spring Boot\n",
+    "truth": {
+      "name": "高翔",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "school": "重庆邮电大学",
+      "grad_date": "2024-06",
+      "years": 1,
+      "skills": [
+        "Java",
+        "MySQL",
+        "Spring Boot"
+      ],
+      "city": "成都"
+    },
+    "_template": "T2",
+    "_track": "backend"
+  },
+  {
+    "id": "c19",
+    "text": "林悦\n求职意向：前端开发工程师\n电话：137000019\n教育背景：2018.09-2022.06  深圳职业技术大学  计算机应用技术  专科\n工作经历：2022.07-至今  某互联网公司  前端开发工程师（3年工作经验）\n技能特长：JavaScript / Vue / HTML / CSS\n期望工作城市：深圳\n",
+    "truth": {
+      "name": "林悦",
+      "degree": "专科",
+      "major": "计算机应用技术",
+      "school": "深圳职业技术大学",
+      "grad_date": "2022-06",
+      "years": 3,
+      "skills": [
+        "JavaScript",
+        "Vue",
+        "HTML",
+        "CSS"
+      ],
+      "city": "深圳"
+    },
+    "_template": "T3",
+    "_track": "frontend"
+  },
+  {
+    "id": "c20",
+    "text": "罗杰\n求职意向：数据分析师\n电话：137000020\n教育背景：2021.09-2025.06  杭州师范大学  信息管理与信息系统  本科\n工作经历：2025.07-至今  某互联网公司  数据分析师（0年工作经验）\n技能特长：SQL / Python / Excel\n期望工作城市：杭州\n",
+    "truth": {
+      "name": "罗杰",
+      "degree": "本科",
+      "major": "信息管理与信息系统",
+      "school": "杭州师范大学",
+      "grad_date": "2025-06",
+      "years": 0,
+      "skills": [
+        "SQL",
+        "Python",
+        "Excel"
+      ],
+      "city": "杭州"
+    },
+    "_template": "T3",
+    "_track": "data"
+  }
+]
